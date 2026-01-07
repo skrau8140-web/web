@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout Page</title>
+    <link rel="stylesheet" href="./style/purchase.css" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+    <style>
+      /* * 테마 변수 설정 
+         * React의 조건부 스타일링을 CSS 변수로 대체하여 관리합니다.
+         */
+      :root {
+        /* Default (Normal Mode) */
+        --bg-app: #f8f8f8;
+        --bg-panel: #ffffff;
+        --border-color: #e5e5e5;
+        --border-width: 1px;
+        --text-primary: #333333;
+        --text-secondary: #999999;
+        --accent-color: #c4a57b;
+        --accent-hover: #b08d55;
+        --btn-text: #ffffff;
+        --font-weight-head: 300; /* font-light */
+        --font-weight-body: 300;
+        --radius: 0.125rem; /* rounded-sm */
+        --input-focus-ring: #c4a57b;
+      }
+
+      /* Wireframe Mode Override */
+      [data-mode="wireframe"] {
+        --bg-app: #ffffff;
+        --bg-panel: #ffffff;
+        --border-color: #9ca3af; /* gray-400 */
+        --border-width: 2px;
+        --text-primary: #111827; /* gray-900 */
+        --text-secondary: #4b5563; /* gray-600 */
+        --accent-color: #1f2937; /* gray-800 */
+        --accent-hover: #111827;
+        --btn-text: #ffffff;
+        --font-weight-head: 700; /* font-bold */
+        --font-weight-body: 500; /* font-medium */
+        --radius: 0.25rem; /* rounded */
+        --input-focus-ring: #1f2937;
+      }
+
+      /* Common Styles utilizing variables */
+      body {
+        background-color: var(--bg-app);
+        color: var(--text-primary);
+        transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      .theme-border {
+        border-color: var(--border-color);
+        border-width: var(--border-width);
+      }
+
+      .theme-border-b {
+        border-bottom-color: var(--border-color);
+        border-bottom-width: var(--border-width);
+      }
+
+      .theme-border-t {
+        border-top-color: var(--border-color);
+        border-top-width: var(--border-width);
+      }
+
+      .theme-text-head {
+        font-weight: var(--font-weight-head);
+        color: var(--text-primary);
+      }
+
+      .theme-text-body {
+        font-weight: var(--font-weight-body);
+      }
+
+      .theme-input {
+        border-color: var(--border-color);
+        border-width: var(--border-width);
+        border-radius: var(--radius);
+        font-weight: var(--font-weight-body);
+      }
+      .theme-input:focus {
+        outline: none;
+        border-color: var(--input-focus-ring);
+        ring: 1px solid var(--input-focus-ring);
+      }
+
+      .theme-btn-primary {
+        background-color: var(--accent-color);
+        color: var(--btn-text);
+        border-radius: var(--radius);
+      }
+      .theme-btn-primary:hover {
+        background-color: var(--accent-hover);
+      }
+      .theme-btn-primary:disabled {
+        background-color: #e5e5e5;
+        color: #999999;
+        cursor: not-allowed;
+      }
+      [data-mode="wireframe"] .theme-btn-primary:disabled {
+        background-color: #e5e7eb;
+        color: #9ca3af;
+        border: 2px solid #d1d5db;
+      }
+
+      .theme-btn-outline {
+        border: var(--border-width) solid var(--accent-color);
+        color: var(--accent-color);
+        border-radius: var(--radius);
+      }
+      .theme-btn-outline:hover {
+        background-color: var(--accent-color);
+        color: #fff;
+      }
+      [data-mode="wireframe"] .theme-btn-outline {
+        border-color: #9ca3af;
+        color: #1f2937;
+      }
+      [data-mode="wireframe"] .theme-btn-outline:hover {
+        background-color: #f3f4f6;
+        color: #1f2937;
+      }
+
+      .required-mark {
+        color: var(--accent-color);
+      }
+      [data-mode="wireframe"] .required-mark {
+        color: #ef4444; /* red-500 */
+      }
+
+      /* Accordion Animation */
+      .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.3s ease-out, opacity 0.3s ease-out,
+          padding 0.3s ease;
+      }
+      .accordion-content.open {
+        max-height: 1000px; /* arbitrary large number */
+        opacity: 1;
+      }
+
+      .rotate-180 {
+        transform: rotate(180deg);
+      }
+      .icon-transition {
+        transition: transform 0.2s ease;
+      }
+    </style>
+  </head>
+  <body data-mode="normal">
+    <header class="bg-white theme-border-b sticky top-0 z-50">
+      <div class="max-w-6xl mx-auto px-6 sm:px-8">
+        <div class="flex items-center justify-center w-full h-20">
+          <h1 id="page-title" class="text-xl theme-text-head tracking-wide">
+            Checkout
+          </h1>
+        </div>
+      </div>
+    </header>
+
+    <div class="bg-white theme-border-b">
+      <div
+        class="max-w-6xl mx-auto px-6 sm:px-8 py-10"
+        id="stepper-container"
+      ></div>
+    </div>
+
+    <main class="max-w-6xl mx-auto px-6 sm:px-8 py-10 lg:py-16">
+      <div class="flex flex-col lg:flex-row gap-10 lg:gap-12">
+        <div class="flex-1 space-y-6">
+          <div
+            class="bg-white theme-border rounded-sm overflow-hidden"
+            id="acc-customer"
+          >
+            <button
+              class="w-full flex items-center justify-between px-8 py-6 text-left hover:bg-gray-50 transition-colors"
+              onclick="toggleAccordion('customer')"
+            >
+              <div class="flex items-center gap-3">
+                <h3
+                  class="text-base theme-text-head uppercase"
+                  data-text-norm="Customer Information"
+                  data-text-wf="주문고객"
+                >
+                  Customer Information
+                </h3>
+                <span
+                  id="badge-customer"
+                  class="hidden px-2 py-0.5 text-xs font-medium rounded-full bg-gray-200 text-gray-700 border border-gray-400"
+                  >필수</span
+                >
+              </div>
+              <i
+                data-lucide="chevron-down"
+                class="w-5 h-5 text-gray-400 icon-transition"
+                id="icon-customer"
+              ></i>
+            </button>
+            <div
+              class="theme-border-t accordion-content open"
+              id="content-customer"
+            >
+              <div class="p-8 space-y-6">
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span data-text-norm="Full Name" data-text-wf="이름"
+                      >Full Name</span
+                    >
+                    <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="input-name"
+                    class="w-full h-12 px-3 theme-input transition-all"
+                    placeholder="Enter your full name"
+                  />
+                </div>
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span data-text-norm="Phone Number" data-text-wf="연락처"
+                      >Phone Number</span
+                    >
+                    <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="input-phone"
+                    class="w-full h-12 px-3 theme-input transition-all"
+                    placeholder="+1 (555) 000-0000"
+                  />
+                </div>
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span data-text-norm="Email Address" data-text-wf="이메일"
+                      >Email Address</span
+                    >
+                    <span class="required-mark">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="input-email"
+                    class="w-full h-12 px-3 theme-input transition-all"
+                    placeholder="your@email.com"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="bg-white theme-border rounded-sm overflow-hidden"
+            id="acc-shipping"
+          >
+            <button
+              class="w-full flex items-center justify-between px-8 py-6 text-left hover:bg-gray-50 transition-colors"
+              onclick="toggleAccordion('shipping')"
+            >
+              <div class="flex items-center gap-3">
+                <h3
+                  class="text-base theme-text-head uppercase"
+                  data-text-norm="Shipping Address"
+                  data-text-wf="배송지"
+                >
+                  Shipping Address
+                </h3>
+              </div>
+              <i
+                data-lucide="chevron-down"
+                class="w-5 h-5 text-gray-400 icon-transition"
+                id="icon-shipping"
+              ></i>
+            </button>
+            <div class="theme-border-t accordion-content" id="content-shipping">
+              <div class="p-8 space-y-6">
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span
+                      data-text-norm="Saved Address"
+                      data-text-wf="기본 배송지"
+                      >Saved Address</span
+                    >
+                  </label>
+                  <select class="w-full h-12 px-3 theme-input bg-white">
+                    <option
+                      data-text-norm="Default Address (Home)"
+                      data-text-wf="기본 배송지 (집)"
+                    >
+                      Default Address (Home)
+                    </option>
+                    <option data-text-norm="Office" data-text-wf="회사">
+                      Office
+                    </option>
+                    <option
+                      data-text-norm="Enter new address"
+                      data-text-wf="새 배송지 입력"
+                    >
+                      Enter new address
+                    </option>
+                  </select>
+                </div>
+
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span data-text-norm="Street Address" data-text-wf="주소"
+                      >Street Address</span
+                    >
+                  </label>
+                  <div class="flex gap-3">
+                    <input
+                      type="text"
+                      class="flex-1 h-12 px-3 theme-input bg-white"
+                      readonly
+                      placeholder="Search for your address"
+                      id="input-address"
+                    />
+                    <button
+                      class="h-12 px-6 theme-btn-outline flex items-center gap-2"
+                      onclick="openPostcodeSearch()"
+                      type="button"
+                    >
+                      <i data-lucide="search" class="w-4 h-4"></i>
+                      <span data-text-norm="Search" data-text-wf="주소검색"
+                        >Search</span
+                      >
+                    </button>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <label class="text-sm theme-text-head tracking-wide">
+                    <span
+                      data-text-norm="Detailed Address"
+                      data-text-wf="상세주소"
+                      >Detailed Address</span
+                    >
+                  </label>
+                  <input
+                    type="text"
+                    class="w-full h-12 px-3 theme-input transition-all"
+                    placeholder="Apt, suite, unit, building, floor, etc."
+                    id="input-detail"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:w-[420px] flex-shrink-0">
+          <div class="lg:sticky lg:top-24">
+            <div class="bg-white theme-border rounded-sm overflow-hidden">
+              <div class="theme-border-b px-8 py-6" id="summary-header">
+                <h3
+                  class="text-base theme-text-head uppercase"
+                  data-text-norm="Order Summary"
+                  data-text-wf="최종 결제 금액"
+                >
+                  Order Summary
+                </h3>
+              </div>
+
+              <div class="px-8 py-6 space-y-5" id="summary-body">
+                <div class="flex justify-between text-sm tracking-wide">
+                  <span
+                    class="theme-text-body text-gray-500"
+                    data-text-norm="Subtotal"
+                    data-text-wf="주문금액"
+                    >Subtotal</span
+                  >
+                  <span class="theme-text-head" id="val-subtotal">$890.00</span>
+                </div>
+                <div class="flex justify-between text-sm tracking-wide">
+                  <span
+                    class="theme-text-body text-gray-500"
+                    data-text-norm="Shipping"
+                    data-text-wf="배송비"
+                    >Shipping</span
+                  >
+                  <span class="theme-text-head" id="val-shipping">$30.00</span>
+                </div>
+
+                <div class="theme-border-t pt-6 mt-6">
+                  <div class="flex justify-between items-baseline">
+                    <span
+                      class="text-sm theme-text-head uppercase"
+                      data-text-norm="Total"
+                      data-text-wf="총 결제 예정 금액"
+                      >Total</span
+                    >
+                    <span class="text-2xl theme-text-head" id="val-total"
+                      >$920.00</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <div
+                class="theme-border-t px-8 py-6 bg-gray-50"
+                id="summary-agreement"
+              >
+                <label class="flex items-start gap-3 cursor-pointer group">
+                  <input
+                    type="checkbox"
+                    id="check-agreement"
+                    class="mt-1 w-4 h-4 accent-[#C4A57B]"
+                  />
+                  <div class="flex-1">
+                    <span
+                      class="text-sm theme-text-head group-hover:text-[#C4A57B] transition-colors"
+                      data-text-norm="I agree to the terms and conditions"
+                      data-text-wf="구매조건 확인 및 결제진행 동의"
+                      >I agree to the terms and conditions</span
+                    >
+                    <p
+                      class="mt-1.5 text-xs text-gray-500 theme-text-body"
+                      data-text-norm="By proceeding, you confirm that you have reviewed your order details."
+                      data-text-wf="주문 내용을 확인하였으며, 결제 진행에 동의합니다."
+                    >
+                      By proceeding, you confirm that you have reviewed your
+                      order details.
+                    </p>
+                  </div>
+                </label>
+              </div>
+
+              <div class="px-8 py-6" id="summary-footer">
+                <button
+                  id="btn-submit"
+                  class="w-full h-14 text-base tracking-wide theme-btn-primary transition-all font-light"
+                  onclick="window.location.href='./result.html'"
+                >
+                  Complete Order - $920.00
+                </button>
+              </div>
+
+              <div class="theme-border-t">
+                <button
+                  class="w-full flex items-center justify-between px-8 py-4 hover:bg-gray-50 transition-colors"
+                  onclick="toggleItems()"
+                >
+                  <div class="flex items-center gap-2">
+                    <i data-lucide="package" class="w-4 h-4 text-gray-400"></i>
+                    <span
+                      class="text-sm theme-text-body text-gray-500"
+                      data-text-norm="Order Items (2)"
+                      data-text-wf="주문정보 (2)"
+                      >Order Items (2)</span
+                    >
+                  </div>
+                  <i
+                    data-lucide="chevron-down"
+                    class="w-4 h-4 text-gray-400 icon-transition"
+                    id="icon-items"
+                  ></i>
+                </button>
+
+                <div class="accordion-content" id="content-items">
+                  <div class="px-8 pb-6 space-y-4" id="items-list"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div
+      class="lg:hidden fixed bottom-0 left-0 right-0 bg-white theme-border-t p-5 z-40"
+    >
+      <button class="w-full h-14 text-base theme-btn-primary"></button>
+    </div>
+    <div class="h-24 lg:hidden"></div>
+
+    <script>
+      // --- DATA & STATE ---
+      let isWireframe = false;
+
+      // Get URL parameters
+      const urlParams = new URLSearchParams(window.location.search);
+      const tier = urlParams.get("tier") || "basic";
+      const priceUSD = parseFloat(urlParams.get("price")) || 55;
+      const qty = parseInt(urlParams.get("quantity")) || 1;
+
+      // Calculate amounts in USD cents (for formatPrice function)
+      const priceUSDCents = Math.round(priceUSD * 100); // Convert to cents
+      const totalAmountUSD = priceUSDCents * qty; // Subtotal in cents
+      const shippingUSD = 3000; // $30.00 in cents
+      const totalPriceUSD = totalAmountUSD + shippingUSD; // Total in cents
+
+      const tierNames = {
+        basic: "Basic Delivery",
+        standard: "Standard Delivery",
+        fast: "Fast Delivery",
+      };
+
+      const orderData = {
+        amount: totalAmountUSD, // USD cents
+        shipping: shippingUSD, // USD cents
+        total: totalPriceUSD, // USD cents
+        items: [
+          {
+            id: 1,
+            name: "Softmarbles Desk Mat",
+            nameKr: "소프트마블 데스크 매트",
+            option: tierNames[tier],
+            optionKr: tierNames[tier],
+            price: priceUSDCents, // USD cents
+            qty: qty,
+          },
+        ],
+      };
+
+      // --- DOM ELEMENTS ---
+      const body = document.body;
+      const toggleBtn = document.getElementById("toggle-wireframe");
+      const modeIcon = document.getElementById("mode-icon");
+      const modeText = document.getElementById("mode-text");
+      const stepperContainer = document.getElementById("stepper-container");
+      const itemsList = document.getElementById("items-list");
+      const agreementCheckbox = document.getElementById("check-agreement");
+      const submitBtn = document.getElementById("btn-submit");
+
+      // --- INITIALIZATION ---
+      lucide.createIcons();
+      renderStepper();
+      renderItems();
+      updateText();
+
+      // --- EVENT LISTENERS ---
+      toggleBtn.addEventListener("click", toggleWireframe);
+
+      // Required field validation
+      const requiredInputs = [
+        document.getElementById("input-name"),
+        document.getElementById("input-phone"),
+        document.getElementById("input-email"),
+        document.getElementById("input-address"),
+      ];
+
+      function validateRequired() {
+        const allFilled = requiredInputs.every(
+          (input) => input.value.trim() !== ""
+        );
+        const agreedToTerms = agreementCheckbox.checked;
+        submitBtn.disabled = !(allFilled && agreedToTerms);
+      }
+
+      // Add event listeners to required inputs
+      requiredInputs.forEach((input) => {
+        input.addEventListener("input", validateRequired);
+      });
+
+      agreementCheckbox.addEventListener("change", validateRequired);
+
+      // Initial validation check
+      validateRequired();
+
+      // --- FUNCTIONS ---
+
+      function toggleWireframe() {
+        isWireframe = !isWireframe;
+
+        // 1. Toggle Body Attribute for CSS Variables
+        body.setAttribute("data-mode", isWireframe ? "wireframe" : "normal");
+
+        // 2. Toggle Icons
+        if (isWireframe) {
+          modeIcon.setAttribute("data-lucide", "eye");
+          modeText.textContent = "일반모드";
+        } else {
+          modeIcon.setAttribute("data-lucide", "layout");
+          modeText.textContent = "와이어프레임";
+        }
+        lucide.createIcons();
+
+        // 3. Update Text Content based on mode
+        updateText();
+
+        // 4. Re-render components that change structurally
+        renderStepper();
+        renderItems();
+        updatePlaceholders();
+
+        // 5. Update Padding/Margin classes that differ by mode
+        updateSpacingClasses();
+
+        // 6. Update Price format
+        updatePrices();
+      }
+
+      function updateText() {
+        const elements = document.querySelectorAll("[data-text-norm]");
+        elements.forEach((el) => {
+          el.textContent = isWireframe
+            ? el.dataset.textWf
+            : el.dataset.textNorm;
+        });
+
+        // Button specific text
+        updatePrices();
+      }
+
+      function updatePrices() {
+        const formatPrice = (price) =>
+          isWireframe
+            ? `${price.toLocaleString()}원`
+            : `$${(price / 100).toFixed(2)}`;
+
+        document.getElementById("val-subtotal").textContent = formatPrice(
+          orderData.amount
+        );
+        document.getElementById("val-shipping").textContent = isWireframe
+          ? `${orderData.shipping.toLocaleString()}원`
+          : `$${(orderData.shipping / 100).toFixed(2)}`;
+        document.getElementById("val-total").textContent = formatPrice(
+          orderData.total
+        );
+
+        const btnText = isWireframe
+          ? `${orderData.total.toLocaleString()}원 결제하기`
+          : `Complete Order - $${(orderData.total / 100).toFixed(2)}`;
+        submitBtn.textContent = btnText;
+
+        // Mobile button update
+        document.querySelector(".lg\\:hidden button").textContent = btnText;
+      }
+
+      function updatePlaceholders() {
+        const inputs = [
+          {
+            id: "input-name",
+            norm: "Enter your full name",
+            wf: "이름을 입력해주세요",
+          },
+          { id: "input-phone", norm: "+1 (555) 000-0000", wf: "010-0000-0000" },
+          {
+            id: "input-email",
+            norm: "your@email.com",
+            wf: "example@email.com",
+          },
+          {
+            id: "input-address",
+            norm: "Search for your address",
+            wf: "주소를 검색해주세요",
+          },
+          {
+            id: "input-detail",
+            norm: "Apt, suite, unit, building, floor, etc.",
+            wf: "상세주소를 입력해주세요",
+          },
+        ];
+
+        inputs.forEach((item) => {
+          const el = document.getElementById(item.id);
+          if (el) el.placeholder = isWireframe ? item.wf : item.norm;
+        });
+      }
+
+      function updateSpacingClasses() {
+        // Adjust padding for accordion headers and contents if strictly needed
+        // The React code changes px-8 py-6 (normal) to px-5 py-4 (wireframe)
+        const paddings = document.querySelectorAll(".px-8.py-6, .px-5.py-4");
+        paddings.forEach((el) => {
+          if (isWireframe) {
+            el.classList.remove("px-8", "py-6");
+            el.classList.add("px-5", "py-4");
+          } else {
+            el.classList.remove("px-5", "py-4");
+            el.classList.add("px-8", "py-6");
+          }
+        });
+
+        // Adjust item accordion padding
+        const itemPaddings = document.querySelectorAll("#items-list");
+        itemPaddings.forEach((el) => {
+          if (isWireframe) {
+            el.classList.remove("px-8", "pb-6");
+            el.classList.add("px-5", "pb-4");
+          } else {
+            el.classList.remove("px-5", "pb-4");
+            el.classList.add("px-8", "pb-6");
+          }
+        });
+      }
+
+      function renderStepper() {
+        const steps = [
+          { id: 1, name: "Cart", nameWf: "장바구니" },
+          { id: 2, name: "Checkout", nameWf: "주문결제" },
+          { id: 3, name: "Complete", nameWf: "완료" },
+        ];
+        const currentStep = 2;
+
+        let html = `<div class="flex items-center justify-center ${
+          isWireframe ? "py-2" : ""
+        }">`;
+
+        steps.forEach((step, index) => {
+          const isCurrent = step.id === currentStep;
+          const isPast = step.id < currentStep;
+
+          // Styles logic mimicking React component
+          let circleClass = "";
+          let textClass = "";
+          let content = step.id;
+
+          if (isWireframe) {
+            circleClass =
+              isPast || isCurrent
+                ? "bg-gray-800 text-white border-2 border-gray-800"
+                : "bg-white border-2 border-gray-400 text-gray-600";
+            textClass = isCurrent
+              ? "text-gray-900 font-bold"
+              : "text-gray-500 font-medium";
+          } else {
+            circleClass = isPast
+              ? "bg-[#C4A57B] text-white border border-[#C4A57B]"
+              : isCurrent
+              ? "bg-[#333333] text-white border border-[#333333]"
+              : "bg-white border border-[#D4D4D4] text-[#999999]";
+            textClass = isCurrent ? "text-[#333333]" : "text-[#999999]";
+          }
+
+          // Check Icon for past steps
+          if (isPast) content = `<i data-lucide="check" class="w-4 h-4"></i>`;
+
+          html += `
+                    <div class="flex items-center">
+                        <div class="flex items-center justify-center w-8 h-8 sm:w-10 sm:h-10 rounded-${
+                          isWireframe ? "full" : "sm"
+                        } text-sm transition-all ${circleClass}">
+                            ${content}
+                        </div>
+                        <span class="ml-3 hidden sm:inline text-sm tracking-wide ${textClass}">
+                            ${isWireframe ? step.nameWf : step.name}
+                        </span>
+                    </div>
+                `;
+
+          // Line between steps
+          if (index < steps.length - 1) {
+            const lineColor = isWireframe
+              ? isPast
+                ? "bg-gray-800"
+                : "bg-gray-300"
+              : isPast
+              ? "bg-[#C4A57B]"
+              : "bg-[#E5E5E5]";
+            html += `<div class="h-px mx-4 sm:mx-6 w-12 sm:w-20 ${lineColor}"></div>`;
+          }
+        });
+        html += `</div>`;
+
+        stepperContainer.innerHTML = html;
+        lucide.createIcons();
+      }
+
+      function renderItems() {
+        let html = "";
+        orderData.items.forEach((item) => {
+          const name = isWireframe ? item.nameKr : item.name;
+          const option = isWireframe ? item.optionKr : item.option;
+          const price = isWireframe
+            ? `${item.price.toLocaleString()}원`
+            : `$${(item.price / 100).toFixed(2)}`;
+
+          const containerClass = isWireframe
+            ? "bg-gray-100 border border-gray-300 p-3"
+            : "bg-[#FAFAFA] border border-[#E5E5E5] p-4";
+
+          const imgBoxClass = isWireframe
+            ? "w-14 h-14 bg-white border-2 border-gray-400"
+            : "w-16 h-16 bg-white border border-[#E5E5E5]";
+
+          html += `
+                    <div class="flex gap-4 rounded-sm ${containerClass}">
+                        <div class="flex items-center justify-center flex-shrink-0 rounded-sm ${imgBoxClass}">
+                            <i data-lucide="package" class="w-6 h-6 text-gray-400"></i>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="truncate text-sm theme-text-head">${name}</p>
+                            <p class="mt-1 text-xs theme-text-secondary">${option}</p>
+                            <div class="flex justify-between items-center mt-2">
+                                <span class="text-xs theme-text-secondary">${
+                                  isWireframe
+                                    ? item.qty + "개"
+                                    : "Qty " + item.qty
+                                }</span>
+                                <span class="text-sm theme-text-head">${price}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+        });
+        itemsList.innerHTML = html;
+        lucide.createIcons();
+      }
+
+      // --- ACCORDION LOGIC ---
+      function toggleAccordion(id) {
+        const content = document.getElementById(`content-${id}`);
+        const icon = document.getElementById(`icon-${id}`);
+
+        const isOpen = content.classList.contains("open");
+
+        if (isOpen) {
+          content.classList.remove("open");
+          icon.classList.remove("rotate-180");
+        } else {
+          content.classList.add("open");
+          icon.classList.add("rotate-180");
+        }
+      }
+
+      function toggleItems() {
+        const content = document.getElementById("content-items");
+        const icon = document.getElementById("icon-items");
+        const isOpen = content.classList.contains("open");
+
+        if (isOpen) {
+          content.classList.remove("open");
+          icon.classList.remove("rotate-180");
+        } else {
+          content.classList.add("open");
+          icon.classList.add("rotate-180");
+        }
+      }
+
+      function openPostcodeSearch() {
+        new daum.Postcode({
+          oncomplete: function (data) {
+            // 주소 결과를 input-address에 입력
+            const addressInput = document.getElementById("input-address");
+            addressInput.value = data.address;
+            // 주소 입력 후 검증 실행
+            validateRequired();
+          },
+        }).open();
+      }
+    </script>
+  </body>
+</html>

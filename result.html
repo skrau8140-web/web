@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Order Unavailable</title>
+    <link rel="stylesheet" href="./style/result.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <div class="page-wrapper">
+      <div class="content-container">
+        <div class="card">
+          <div class="icon-area">
+            <div class="icon-box">
+              <i data-lucide="alert-circle"></i>
+            </div>
+          </div>
+
+          <h1 class="title">ORDER TEMPORARILY UNAVAILABLE</h1>
+
+          <div class="message-area">
+            <p>We sincerely apologize for the inconvenience.</p>
+            <p class="mb-large">
+              Due to high order volume, we are currently unable to process new
+              orders.
+            </p>
+          </div>
+
+          <div class="button-group">
+            <a href="/purchase.html" class="btn btn-outline">
+              <i data-lucide="arrow-left"></i>
+              <span>Back to Checkout</span>
+            </a>
+
+            <a href="/" class="btn btn-solid">
+              <i data-lucide="home"></i>
+              <span>Return to Home</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="footer-notice">
+          <p>
+            Please check back later or contact our customer service for
+            assistance.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // 아이콘 초기화
+      lucide.createIcons();
+    </script>
+  </body>
+</html>

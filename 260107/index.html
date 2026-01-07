@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Softmarbles Desk Mat</title>
+    <link rel="stylesheet" href="./style/index.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+  </head>
+  <body>
+    <section class="hero-section">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="12" cy="12" r="10" />
+          </svg>
+        </div>
+        <h1>Softmarbles.</h1>
+        <p class="subtitle">Bring Ultra-Premium Marbles to your desk!</p>
+        <p class="description">
+          A desk mat with an actual marble pattern. Not the illustration or Al
+          generated trash, an ACTUAL HIGH-DEFINITION marble photo desk mat for
+          your computer and yourself.
+        </p>
+      </div>
+    </section>
+
+    <section class="container features-section">
+      <div class="features-grid">
+        <div class="feature-card">
+          <!-- <div class="icon"></div> -->
+          <h3>Thick cusnior</h3>
+          <p>
+            Thicker than 3mm cushion, this 4mm desk mat cushion makes the entire
+            desk mat feels more premium
+          </p>
+        </div>
+        <div class="feature-card">
+          <!-- <div class="icon"></div> -->
+          <h3>Eco friendly ink</h3>
+          <p>
+            OEKO-TEX eco passport certified, the ink in this product is eco
+            friendly for you and the environment.
+          </p>
+        </div>
+        <div class="feature-card">
+          <!-- <div class="icon">⛰️</div> -->
+          <h3>Rubber from nature</h3>
+          <p>
+            Made with non-slip materials, the non-toxic rubber used in this
+            product is perfect for people who care whether if the product is
+            safe for them.
+          </p>
+        </div>
+        <div class="feature-card">
+          <!-- <div class="icon">🙏</div> -->
+          <h3>Heavy metal-free</h3>
+          <p>KOTERI tested, the desk mat is free from heavy metals.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="container content-section">
+      <div class="content-grid">
+        <div class="image-wrapper">
+          <img src="./images/01.jpg" alt="Product photo" />
+        </div>
+        <div class="text-content">
+          <h2>mouse pad but bigger</h2>
+          <div class="divider"></div>
+          <p>
+            with size of 780*300mm, this desk mat is a bigger version of a
+            regular mouse pad.
+          </p>
+          <!-- <p>
+          기타 설명
+          </p> -->
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white content-section">
+      <div class="container">
+        <div class="content-grid reverse-mobile">
+          <div class="text-content">
+            <h2>protects your desk</h2>
+            <div class="divider"></div>
+            <p>Extra protection for your desk from damaging.</p>
+            <!-- <p>
+          기타 설명
+          </p> -->
+          </div>
+          <div class="image-wrapper">
+            <img src="./images/02.jpg" alt="Product photo" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container purchase-section">
+      <div class="product-grid">
+        <div class="gallery-area">
+          <div class="main-image-box">
+            <img id="main-image" src="./images/01.jpg" alt="Product" />
+          </div>
+          <div class="thumbnail-list" id="thumbnail-container"></div>
+        </div>
+
+        <div class="product-info-box">
+          <h1 class="product-title">Softmarbles desk mat</h1>
+          <p class="product-subtitle">Premium Desk Object</p>
+
+          <div class="price-area">
+            <span class="price-value" id="base-price">$55.00</span>
+            <span class="price-unit">USD</span>
+          </div>
+
+          <!-- <div class="option-area">
+            <label>사이즈 선택</label>
+            <select id="size-select">
+              <option value="">사이즈를 선택해주세요</option>
+              <option value="small">Small - 12cm x 18cm</option>
+              <option value="medium">Medium - 15cm x 22cm</option>
+              <option value="large">Large - 18cm x 26cm</option>
+            </select>
+          </div> -->
+
+          <div class="option-area price-option-area">
+            <label>Price</label>
+            <div class="price-options">
+              <label class="price-option">
+                <input type="radio" name="price-tier" value="basic" checked />
+                <span class="option-title">Basic</span>
+              </label>
+              <label class="price-option">
+                <input type="radio" name="price-tier" value="standard" />
+                <span class="option-title">Standard</span>
+              </label>
+              <label class="price-option">
+                <input type="radio" name="price-tier" value="fast" />
+                <span class="option-title">Fast delivery</span>
+              </label>
+            </div>
+
+            <div class="price-desc" id="price-desc" aria-live="polite">
+              <p class="desc-line">High-quality materials.</p>
+              <p class="desc-line">17-30 days of delivery</p>
+            </div>
+          </div>
+
+          <div class="quantity-area">
+            <label>Quantity</label>
+            <div class="quantity-control">
+              <button id="btn-minus"><i data-lucide="minus"></i></button>
+              <div id="quantity-display">1</div>
+              <button id="btn-plus"><i data-lucide="plus"></i></button>
+            </div>
+          </div>
+
+          <div class="total-area">
+            <span>Total Amount</span>
+            <span id="total-price">$55.00</span>
+          </div>
+
+          <div class="delivery-info">
+            <span class="label">Delivery Period</span>
+            <span class="value">Approximately 1 week after ordering</span>
+          </div>
+
+          <button class="btn-buy" onclick="goToPurchase()">
+            <i data-lucide="shopping-bag"></i>
+            <span>Purchase</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white detail-section">
+      <div class="container narrow">
+        <h2 class="section-title">Product Details</h2>
+
+        <div class="detail-block">
+          <h3>About Us</h3>
+          <div class="text-block">
+            <p>
+              Softmarbles is for your absolute comfort. It's for making the
+              ultimate high quality marble desk mat or desk pad. Thanks for
+              checking.
+            </p>
+            <!-- <p>추가설명</p> -->
+          </div>
+        </div>
+
+        <div class="detail-images">
+          <img
+            src="https://images.unsplash.com/photo-1606744824163-985d376605aa?w=1200&q=90"
+            alt="Detail 1"
+          />
+          <p class="caption">Additional description</p>
+        </div>
+
+        <div class="detail-block">
+          <h3>Product Specifications</h3>
+          <div class="spec-table">
+            <div class="spec-row">
+              <div class="spec-label">Material</div>
+              <div class="spec-value">Natural Ceramic Clay</div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-label">Size</div>
+              <div class="spec-value">
+                Small: 12×18cm / Medium: 15×22cm / Large: 18×26cm
+              </div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-label">Weight</div>
+              <div class="spec-value">
+                Small: 800g / Medium: 1.2kg / Large: 1.8kg
+              </div>
+            </div>
+            <div class="spec-row">
+              <div class="spec-label">Manufacturing</div>
+              <div class="spec-value">South Korea, handmade production</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="detail-block">
+          <h3>Precautions</h3>
+          <div class="notice-box">
+            <div class="notice-item">
+              <span class="dot"></span>
+              <p>
+                Due to handmade production, there may be minor color and size
+                variations from product to product.
+              </p>
+            </div>
+            <div class="notice-item">
+              <span class="dot"></span>
+              <p>
+                Since we use natural materials, the color may change over time,
+                which is a natural occurrence.
+              </p>
+            </div>
+            <div class="notice-item">
+              <span class="dot"></span>
+              <p>
+                Be careful not to drop from a height as it is vulnerable to
+                impact.
+              </p>
+            </div>
+            <div class="notice-item">
+              <span class="dot"></span>
+              <p>
+                To prolong the product's lifespan, keep it away from prolonged
+                moisture exposure.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-icon">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <circle cx="12" cy="12" r="10" />
+        </svg>
+      </div>
+      <p class="company-name">Softmarbles Inc.</p>
+      <div class="company-info">
+        <p>CEO: John Doe | Business Registration: 123-45-67890</p>
+        <p>Address: Seoul, Jongno-gu, Insadong-gil 00, 2F</p>
+        <p>Email: contact@softmarbles.com | Phone: +82-2-1234-5678</p>
+      </div>
+      <p class="copyright">© 2024 Hwagang Studio. All rights reserved.</p>
+    </footer>
+
+    <script>
+      // JavaScript logic
+      lucide.createIcons();
+
+      let quantity = 1;
+      const price = 285000;
+      const priceMap = {
+        basic: 55,
+        standard: 59,
+        fast: 69,
+      };
+      const images = [
+        "./images/01.jpg",
+        "./images/02.jpg",
+        "./images/03.jpg",
+        "./images/04.jpg",
+      ];
+
+      const qtyDisplay = document.getElementById("quantity-display");
+      const totalPriceDisplay = document.getElementById("total-price");
+      const mainImage = document.getElementById("main-image");
+      const thumbnailContainer = document.getElementById("thumbnail-container");
+
+      function formatPrice(num) {
+        return "₩" + num.toLocaleString();
+      }
+
+      function goToPurchase() {
+        const selectedTier = document.querySelector(
+          'input[name="price-tier"]:checked'
+        ).value;
+        const tierPrice = priceMap[selectedTier];
+        const params = new URLSearchParams({
+          tier: selectedTier,
+          price: tierPrice,
+          quantity: quantity,
+        });
+        window.location.href = `./purchase.html?${params.toString()}`;
+      }
+
+      function updateQuantity(change) {
+        const newQty = quantity + change;
+        if (newQty < 1) return;
+        quantity = newQty;
+        qtyDisplay.innerText = quantity;
+        updatePriceDisplay();
+      }
+
+      function updatePriceDisplay() {
+        const selectedTier = document.querySelector(
+          'input[name="price-tier"]:checked'
+        ).value;
+        const tierPrice = priceMap[selectedTier];
+        const totalPrice = tierPrice * quantity;
+
+        document.getElementById("base-price").textContent =
+          "$" + tierPrice.toFixed(2);
+        totalPriceDisplay.innerText = "$" + totalPrice.toFixed(2);
+      }
+
+      function changeImage(index) {
+        mainImage.src = images[index];
+        const thumbnails = thumbnailContainer.children;
+        for (let i = 0; i < thumbnails.length; i++) {
+          if (i === index) thumbnails[i].classList.add("active");
+          else thumbnails[i].classList.remove("active");
+        }
+      }
+
+      function initThumbnails() {
+        images.forEach((imgSrc, i) => {
+          const btn = document.createElement("button");
+          btn.className = "thumbnail-btn";
+          if (i === 0) btn.classList.add("active");
+
+          const img = document.createElement("img");
+          img.src = imgSrc;
+          btn.appendChild(img);
+
+          btn.onclick = () => changeImage(i);
+          thumbnailContainer.appendChild(btn);
+        });
+      }
+
+      document
+        .getElementById("btn-minus")
+        .addEventListener("click", () => updateQuantity(-1));
+      document
+        .getElementById("btn-plus")
+        .addEventListener("click", () => updateQuantity(1));
+      initThumbnails();
+      // 가격 선택 설명 토글
+      (function () {
+        const priceDescMap = {
+          basic: ["High-quality materials", "17-30 days of delivery"],
+          standard: [
+            "Same high quality productsas Basic models",
+            "10-17 days of delivery",
+          ],
+          fast: [
+            "Same quality as Basic models",
+            "less than 10 days of delivery",
+          ],
+        };
+
+        function setPriceDesc(tier) {
+          const container = document.getElementById("price-desc");
+          if (!container) return;
+          const lines = priceDescMap[tier] || priceDescMap.basic;
+          container.innerHTML = lines
+            .map((l) => `<p class="desc-line">${l}</p>`)
+            .join("");
+        }
+
+        const radios = document.querySelectorAll('input[name="price-tier"]');
+        radios.forEach((r) =>
+          r.addEventListener("change", (e) => {
+            setPriceDesc(e.target.value);
+            updatePriceDisplay();
+          })
+        );
+
+        const checked = document.querySelector(
+          'input[name="price-tier"]:checked'
+        );
+        setPriceDesc(checked ? checked.value : "basic");
+        updatePriceDisplay();
+      })();
+    </script>
+  </body>
+</html>
